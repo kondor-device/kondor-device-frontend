@@ -15,7 +15,7 @@ const IMAGE_PROJECTION = `"alt": coalesce(${l10n("alt")}, ""), "url": asset->url
 const FEED_IMAGE_PROJECTION = `"alt": coalesce(alt, ""), "url": asset->url`;
 
 // Localized `seoSettings` block (categories and SEO pages of the admin). The share image is
-// a plain CDN url: the site crops it to 1200×630 itself.
+// a plain CDN url: the site sizes it itself (resolveOgImage).
 const SEO_PROJECTION = `
   ${l10nField("metaTitle")},
   ${l10nField("metaDescription")},

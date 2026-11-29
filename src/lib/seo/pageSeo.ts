@@ -57,7 +57,21 @@ export function buildLanguageAlternates(
   };
 }
 
-// Share image: the one uploaded for the page (cropped to 1200×630 by the Sanity CDN),
+// Width / height of a Sanity CDN image, read from its file name (…-1000x1000.png)
+function sanityAspectRatio(url: string): number | null {
+  const match = /-(\d+)x(\d+)\.[a-z0-9]+$/i.exec(url.split("?")[0]);
+  if (!match) return null;
+
+  const width = Number(match[1]);
+  const height = Number(match[2]);
+  return width > 0 && height > 0 ? width / height : null;
+}
+
+// A share picture this square or squarer is served whole as a square (see resolveOgImage)
+const SQUARE_SHARE_IMAGE_MAX_RATIO = 4 / 3;
+const SQUARE_SHARE_IMAGE_SIZE = 1200;
+
+// Share image: the one uploaded for the page (brought to size by the Sanity CDN),
 // then the product photo, then the site default.
 function resolveOgImage(
   seo?: PageSeo | null,
@@ -65,6 +79,24 @@ function resolveOgImage(
 ) {
   const cmsUrl = seo?.opengraphImage?.url?.trim();
   if (cmsUrl) {
+    // Product pictures are square. Cropped to the wide 1200×630 share format they lost half
+    // of their height, and Meta takes this picture (through the pixel on the product page)
+    // for the product catalog: the ads showed mice, cables and keycaps cut in half, and
+    // transparent cut-outs on black. A square picture is served whole, as a white opaque
+    // square, which is also the shape the catalog expects. The margin is the one the feed
+    // photos have (toFeedImageUrl): Meta zooms into the picture in some placements, and a
+    // product touching the edge gets cut off again.
+    const ratio = sanityAspectRatio(cmsUrl);
+    if (ratio !== null && ratio <= SQUARE_SHARE_IMAGE_MAX_RATIO) {
+      const size = SQUARE_SHARE_IMAGE_SIZE;
+      return {
+        url: `${cmsUrl}?w=${size}&h=${size}&fit=fill&pad=80&bg=ffffff&fm=jpg&q=85`,
+        width: size,
+        height: size,
+      };
+    }
+
+    // A wide picture (or one of unknown shape) is cropped to the share format
     return {
       url: `${cmsUrl}?w=1200&h=630&fit=crop&auto=format`,
       width: 1200,
