@@ -20,6 +20,7 @@ import { useRouter } from "@/i18n/routing";
 import { getPromocode } from "./getPromocode";
 import { sendDataToKeyCrm } from "./sendDataToKeyCrm";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import { useUtmStore } from "@/store/utmStore";
 
 export type SubmitFormResult =
@@ -207,6 +208,7 @@ export const handleSubmitForm = async <T>(
 
     // Purchase / аналітика — після того, як замовлення прийнято в Telegram+CRM.
     // Не залежить від Google Sheets / Wayforpay.
+    trackTelegramPixel("purchase");
     sendGTMEvent({
       event: "submit_order",
       order_number: orderNumber,

@@ -14,6 +14,7 @@ import { useCartStore } from "@/store/cartStore";
 import { useModalStore } from "@/store/modalStore";
 import CartPopUp from "@/components/homePage/catalog/cart/CartPopUp";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import Video from "./Video";
 import AnimationWrapper from "@/components/homePage/hero/AnimationWrapper";
 import { useScreenWidth } from "@/hooks/useScreenWidth";
@@ -150,6 +151,7 @@ export default function ProductInfo({
       <CartPopUp shownOnAddonsProducts={addons} />,
       "desk:max-w-[950px] desk:w-[950px] deskxl:max-w-[1681px] deskxl:w-[1681px]",
     );
+    trackTelegramPixel("addToCart");
     sendGTMEvent({
       event: "add_to_cart",
       value: actualPrice,

@@ -22,6 +22,8 @@ import {
   SITE_URL,
 } from "@/lib/seo/constants";
 import { GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
+import { TELEGRAM_PIXEL_SCRIPT } from "@/lib/telegramPixel";
 import { getProducts } from "@/utils/getProducts";
 import { GET_ALL_CATEGORIES_QUERY } from "@/lib/queries";
 import CheckoutPopUp from "@/components/homePage/catalog/checkout/CheckoutPopUp";
@@ -126,6 +128,10 @@ export default async function LocaleLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ""} />
+        {/* Telegram Ads pixel, separate from GTM; conversions: lib/telegramPixel.ts */}
+        <Script id="telegram-ads-pixel" strategy="afterInteractive">
+          {TELEGRAM_PIXEL_SCRIPT}
+        </Script>
         <meta
           name="google-site-verification"
           content="PF3UWCHQJTaiK4kBuPmhHe3Q1cmpEV3lc2OgQhWMx2E"

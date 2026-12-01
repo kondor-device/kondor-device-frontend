@@ -12,6 +12,7 @@ import Complectation from "../homePage/catalog/productCard/complectation/Complec
 import { formatSum } from "@/utils/formatSum";
 import CartPopUp from "../homePage/catalog/cart/CartPopUp";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import CatalogCardButton from "../shared/buttons/CatalogCardButton";
 import ColorPicker from "./ColorPicker";
 import { getProductHref } from "@/utils/colorParam";
@@ -107,6 +108,7 @@ export default function CatalogCard({
       <CartPopUp shownOnAddonsProducts={shownOnAddons} />,
       "desk:max-w-[950px] desk:w-[950px] deskxl:max-w-[1681px] deskxl:w-[1681px]",
     );
+    trackTelegramPixel("addToCart");
     sendGTMEvent({
       event: "add_to_cart",
       value: actualPrice,

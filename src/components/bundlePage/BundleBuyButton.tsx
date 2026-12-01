@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import Button from "@/components/shared/buttons/Button";
 import CartPopUp from "@/components/homePage/catalog/cart/CartPopUp";
 import { useCartStore } from "@/store/cartStore";
@@ -52,6 +53,7 @@ export default function BundleBuyButton({
       "desk:max-w-[950px] desk:w-[950px] deskxl:max-w-[1681px] deskxl:w-[1681px]",
     );
 
+    trackTelegramPixel("addToCart");
     sendGTMEvent({
       event: "add_to_cart",
       value: bundle.bundlePrice,

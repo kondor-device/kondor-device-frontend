@@ -15,6 +15,7 @@ import { useModalStore } from "@/store/modalStore";
 import SecondaryButton from "@/components/shared/buttons/SecondaryButton";
 import CartPopUp from "../cart/CartPopUp";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import { formatSum } from "@/utils/formatSum";
 import { Link } from "@/i18n/routing";
 import { getProductHref } from "@/utils/colorParam";
@@ -93,6 +94,7 @@ export default function ProductCard({
       <CartPopUp shownOnAddonsProducts={shownOnAddonsProducts} />,
       "desk:max-w-[950px] desk:w-[950px] deskxl:max-w-[1681px] deskxl:w-[1681px]",
     );
+    trackTelegramPixel("addToCart");
     sendGTMEvent({
       event: "add_to_cart",
       value: actualPrice,

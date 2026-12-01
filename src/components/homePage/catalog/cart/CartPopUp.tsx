@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useModalStore } from "@/store/modalStore";
 import CheckoutPopUp from "../checkout/CheckoutPopUp";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import { useCartStore } from "@/store/cartStore";
 import { useCartAvailabilityCheck } from "@/hooks/useCartAvailabilityCheck";
 
@@ -49,6 +50,7 @@ export default function CartPopUp({ shownOnAddonsProducts }: CartPopUpProps) {
     if (modalContainer) {
       modalContainer.scrollTop = 0;
     }
+    trackTelegramPixel("initiateCheckout");
     sendGTMEvent({
       event: "start_checkout",
       value: getTotalAmount(),

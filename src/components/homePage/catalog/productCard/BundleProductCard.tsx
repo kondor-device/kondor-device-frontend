@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { trackTelegramPixel } from "@/lib/telegramPixel";
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import Button from "@/components/shared/buttons/Button";
@@ -75,6 +76,7 @@ export default function BundleProductCard({
       <CartPopUp shownOnAddonsProducts={shownOnAddonsProducts} />,
       "desk:max-w-[950px] desk:w-[950px] deskxl:max-w-[1681px] deskxl:w-[1681px]",
     );
+    trackTelegramPixel("addToCart");
     sendGTMEvent({
       event: "add_to_cart",
       value: bundlePrice,
