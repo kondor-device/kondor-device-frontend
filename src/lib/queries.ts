@@ -367,9 +367,12 @@ export const GET_BUNDLES_BY_IDS = groq`
 }
 `;
 
+// Промокод не залежить від регістру літер: "Ximik", "ximik" і "XIMIK" — один і той самий код.
+// Якщо в CMS є кілька написань, першим іде точний збіг, далі — з більшою знижкою.
 export const GET_PROMOCODE_BY_CODE = groq`
 {
-  "allPromocodes": *[_type == "promocode" && promocode == $code] {
+  "allPromocodes": *[_type == "promocode" && lower(promocode) == lower($code)]
+    | order(select(promocode == $code => 0, 1) asc, discount desc) {
     promocode,
     discount
   }

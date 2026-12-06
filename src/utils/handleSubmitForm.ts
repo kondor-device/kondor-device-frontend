@@ -106,12 +106,13 @@ export const handleSubmitForm = async <T>(
   const resPromo = promocode
     ? await getPromocode(GET_PROMOCODE_BY_CODE, promocode)
     : null;
-  const updatedDiscount = resPromo
-    ? resPromo.data.allPromocodes[0].discount
-    : 0;
-  const updatedPromocode = resPromo
-    ? resPromo.data.allPromocodes[0].promocode
-    : null;
+  // Промокоду може вже не бути в CMS (його видалили, поки товар лежав у кошику) —
+  // тоді замовлення оформлюється без знижки, а не зависає з помилкою.
+  const currentPromo = resPromo?.data?.allPromocodes?.[0];
+  const updatedDiscount =
+    typeof currentPromo?.discount === "number" ? currentPromo.discount : 0;
+  const updatedPromocode =
+    typeof currentPromo?.promocode === "string" ? currentPromo.promocode : null;
 
   useCartStore
     .getState()
