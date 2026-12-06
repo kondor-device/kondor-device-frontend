@@ -2,6 +2,11 @@ import axios from "axios";
 import { OrderData } from "@/types/orderData";
 import { useUtmStore } from "@/store/utmStore";
 import { expandItemsForCrm } from "@/utils/orderItems";
+import {
+  getActivePartnerCode,
+  sendOrderWithPartnerCode,
+  suspendPartnerCode,
+} from "@/lib/partnerRef";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -58,15 +63,40 @@ export async function sendDataToKeyCrm(data: OrderData) {
     ...(utmData && { marketing: utmData }),
   };
 
-  try {
-    const response = await axios({
+  // Партнерська програма: код партнера (якщо відвідувач приходив за його посиланням) іде в поле
+  // "Партнёр" замовлення. Без коду запит такий самий, як був до партнерської програми.
+  const partnerCode = getActivePartnerCode();
+
+  const postOrder = (order: typeof crmOrderData) =>
+    axios({
       method: "post",
       url: `${BASE_URL}api/keycrm`,
-      data: crmOrderData,
+      data: order,
       headers: {
         "Content-Type": "application/json",
       },
     });
+
+  try {
+    // Код партнера не має зривати замовлення: якщо KeyCRM відмовила (4xx), замовлення точно
+    // не створене, і воно йде ще раз без коду. Обрив зв'язку чи помилка сервера не повторюються —
+    // замовлення могло створитись, вийшов би дубль; але наступна спроба покупця піде вже без коду.
+    const response = await sendOrderWithPartnerCode(
+      crmOrderData,
+      partnerCode,
+      postOrder,
+      (error) =>
+        axios.isAxiosError(error) ? error.response?.status : undefined,
+      (error, retrying) => {
+        suspendPartnerCode();
+        console.error(
+          `Замовлення ${orderNumber} з кодом партнера не прийнято${retrying ? ", надсилаю без коду" : ""}:`,
+          axios.isAxiosError(error)
+            ? error.response?.data || error.message
+            : error,
+        );
+      },
+    );
     return response.data;
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {

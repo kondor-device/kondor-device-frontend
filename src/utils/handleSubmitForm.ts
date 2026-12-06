@@ -22,6 +22,7 @@ import { sendDataToKeyCrm } from "./sendDataToKeyCrm";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { trackTelegramPixel } from "@/lib/telegramPixel";
 import { useUtmStore } from "@/store/utmStore";
+import { getStoredPartnerCode } from "@/lib/partnerRef";
 
 export type SubmitFormResult =
   | { success: true }
@@ -156,6 +157,10 @@ export const handleSubmitForm = async <T>(
     .map((cartItem) => `- ${formatOrderItem(cartItem)}`)
     .join("\n");
 
+  // Партнерська програма: якщо покупець приходив за посиланням партнера, менеджери бачать код
+  // у повідомленні. Без коду повідомлення таке саме, як було.
+  const partnerCode = getStoredPartnerCode();
+
   // Формуємо дані для telegram
   const dataTelegram =
     `<b>Замовлення #${orderNumber}</b>\n` +
@@ -169,7 +174,8 @@ export const handleSubmitForm = async <T>(
     `<b>Оплата:</b> ${values.payment.trim()}\n` +
     `<b>Список товарів:</b>\n${orderedListProducts}\n` +
     `<b>Сума замовлення:</b> ${totalSum} грн\n` +
-    `<b>Utm source:</b> ${utmData?.utm_source}\n`;
+    `<b>Utm source:</b> ${utmData?.utm_source}\n` +
+    (partnerCode ? `<b>Партнер:</b> ${partnerCode}\n` : "");
 
   // Формуємо дані для googlesheets
   const dataGoogle = {

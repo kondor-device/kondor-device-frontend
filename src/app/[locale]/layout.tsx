@@ -35,6 +35,7 @@ import { HeroUIProvider } from "@heroui/react";
 
 import type { Viewport } from "next";
 import UtmTracker from "@/components/shared/utmTracker/UtmTracker";
+import PartnerRefTracker from "@/components/shared/partnerRefTracker/PartnerRefTracker";
 import { themeScript } from "@/components/shared/themeToggle/themeScript";
 import ThemeKeeper from "@/components/shared/themeToggle/ThemeKeeper";
 
@@ -147,6 +148,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <HeroUIProvider className="flex min-h-screen flex-col">
             <UtmTracker />
+            <PartnerRefTracker />
             <ThemeKeeper />
             <Header categories={res?.data?.allCategories} />
             <main className="flex-1">{children}</main>
