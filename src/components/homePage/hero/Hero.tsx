@@ -32,7 +32,7 @@ export default function Hero({ shownOnMainProducts, categories }: HeroProps) {
   const allCategoriesSlugs = categoriesList.map((c) => c.category).join(",");
 
   const searchParams =
-    "&priceTo=4999&sort=default&priceFrom=499&availability=in-stock%2Cpre-order";
+    "&priceTo=4999&sort=default&priceFrom=99&availability=in-stock%2Cpre-order";
 
   return (
     <section id={SECTION_ID} className="relative pb-[40px] laptop:pb-[34px]">

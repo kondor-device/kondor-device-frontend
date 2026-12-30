@@ -12,7 +12,7 @@ interface CatalogLabels {
 }
 
 const searchParams =
-  "&priceTo=4999&sort=default&priceFrom=499&availability=in-stock%2Cpre-order";
+  "&priceTo=4999&sort=default&priceFrom=99&availability=in-stock%2Cpre-order";
 
 export function getCatalogList(
   categories: CategoryItem[],

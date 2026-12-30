@@ -31,9 +31,9 @@ export default function PriceFilter({ value, onChange }: PriceFilterProps) {
           },
         }}
         maxValue={4999}
-        minValue={499}
+        minValue={99}
         step={100}
-        startContent="499 ₴"
+        startContent="99 ₴"
         endContent="4999 ₴"
         size="sm"
         value={value}

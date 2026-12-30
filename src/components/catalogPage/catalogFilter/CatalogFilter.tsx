@@ -78,7 +78,7 @@ export default function CatalogFilter({
     const resolvedType = typeParam ?? defaultCategorySlug ?? allCategoriesSlugs;
     const resolvedAvailability =
       availabilityParam ?? "in-stock,pre-order,out-of-stock";
-    const resolvedPriceFrom = priceFromParam ?? "499";
+    const resolvedPriceFrom = priceFromParam ?? "99";
     const resolvedPriceTo = priceToParam ?? "4999";
 
     // Обробка type
@@ -151,7 +151,7 @@ export default function CatalogFilter({
           }
         />
         <PriceFilter
-          value={[filters.priceFrom ?? 499, filters.priceTo ?? 4999]}
+          value={[filters.priceFrom ?? 99, filters.priceTo ?? 4999]}
           onChange={([priceFrom, priceTo]) =>
             setFilters((f) => ({
               ...f,
